@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wenche Chung, MD &amp; Kuoting Lee, L.Ac — Primary Care &amp; Acupuncture in Arcadia, CA</title>
+<meta name="description" content="An all-encompassing primary care practice in Arcadia, CA, with an emphasis on preventative care and treatment — and an acupuncture practice under the same roof. Serving the San Gabriel Valley since 1995. Call (626) 623-6191.">
+<link rel="icon" href="assets/img/logo-caduceus.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ————————————————————————————————— tokens ————————————————————————————————— */
+@property --field   { syntax:'<color>'; inherits:true; initial-value:#0d1424; }
+@property --figure  { syntax:'<color>'; inherits:true; initial-value:#e9e7e2; }
+@property --muted   { syntax:'<color>'; inherits:true; initial-value:rgba(233,231,226,.62); }
+@property --rule    { syntax:'<color>'; inherits:true; initial-value:rgba(233,231,226,.15); }
+@property --leaf-live { syntax:'<color>'; inherits:true; initial-value:#4d8f6a; }
+
+:root{
+  --navy:#0d1424;            /* their caduceus navy, taken to canvas */
+  --porcelain:#e9e7e2;       /* the paper their charts print on */
+  --ink:#3f4247;             /* soft charcoal body on porcelain */
+  --leaf:#2f6b4a;            /* their leaf green, deepened */
+  --leaf-pale:#7fa48c;       /* insurance hairline only */
+  --well:#0a0e18;            /* near-black-plus-hue media well (not the navy) */
+  --error:#ff3c3c;
+
+  --muted-on-dark:rgba(233,231,226,.62);   /* text-safe muted on navy  (≈6.4:1) */
+  --muted-on-light:rgba(63,66,71,.8);      /* text-safe muted on porcelain (≈4.8:1) */
+  --rule-on-dark:rgba(233,231,226,.15);
+  --rule-on-light:rgba(63,66,71,.10);
+
+  --e-default:cubic-bezier(.24,1,.36,1);
+  --e-quint:cubic-bezier(.22,1,.36,1);
+  --e-menu:cubic-bezier(.6,.14,0,1);
+
+  --gutter:clamp(1.25rem,5vw,6rem);
+  --sec-pad:clamp(5rem,12vh,10rem);
+  --inv-dur:.6s;
+
+  /* the 16-stop navy ramp, re-based on this lead's navy #0d1424 */
+  --ramp-navy:linear-gradient(180deg,#0d142400,#0d142408 12.19%,#0d142412 22.01%,#0d14241f 29.8%,#0d14242e 35.95%,#0d14243d 40.81%,#0d14244f 44.77%,#0d142463 48.18%,#0d142475 51.41%,#0d14248a 54.84%,#0d14249e 58.82%,#0d1424b3 63.73%,#0d1424c7 69.94%,#0d1424db 77.8%,#0d1424ed 87.7%,#0d1424);
+  --ramp-well:linear-gradient(180deg,#0a0e1800,#0a0e1808 12.19%,#0a0e1812 22.01%,#0a0e181f 29.8%,#0a0e182e 35.95%,#0a0e183d 40.81%,#0a0e184f 44.77%,#0a0e1863 48.18%,#0a0e1875 51.41%,#0a0e188a 54.84%,#0a0e189e 58.82%,#0a0e18b3 63.73%,#0a0e18c7 69.94%,#0a0e18db 77.8%,#0a0e18ed 87.7%,#0a0e18);
+}
+
+/* ————————————————————————————— base ————————————————————————————— */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy);overscroll-behavior:none;scroll-behavior:auto}
+body{overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--porcelain);color:var(--navy)}
+.island-light ::selection{background:var(--navy);color:var(--porcelain)}
+:focus-visible{outline:2px solid var(--leaf-live);outline-offset:3px}
+
+/* the two-state document: every themed surface reads these roles */
+.page{
+  min-height:100vh;
+  background:var(--field);
+  color:var(--figure);
+  font-family:'Inter Tight',system-ui,sans-serif;
+  font-weight:400;
+  transition:--field var(--inv-dur) var(--e-default),
+             --figure var(--inv-dur) var(--e-default),
+             --muted var(--inv-dur) var(--e-default),
+             --rule var(--inv-dur) var(--e-default),
+             --leaf-live var(--inv-dur) var(--e-default);
+}
+.page.east{
+  --field:#e9e7e2;
+  --figure:#0d1424;
+  --muted:rgba(63,66,71,.8);
+  --rule:rgba(63,66,71,.10);
+  --leaf-live:#2f6b4a;
+}
+/* fixed (non-inverting) islands re-point the same roles locally */
+.island-light{--field:#e9e7e2;--figure:#0d1424;--muted:rgba(63,66,71,.8);--rule:rgba(63,66,71,.10);--leaf-live:#2f6b4a;background:var(--field);color:var(--ink)}
+.island-dark{--field:#0d1424;--figure:#e9e7e2;--muted:rgba(233,231,226,.62);--rule:rgba(233,231,226,.15);--leaf-live:#4d8f6a;background:var(--field);color:var(--figure)}
+
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
+section{padding-block:var(--sec-pad);scroll-margin-top:5.5rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ————————————————————————————— type ————————————————————————————— */
+.serif,h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400}
+h1{font-size:clamp(2.75rem,7vw,7rem);line-height:.9;letter-spacing:-.04em}
+h2{font-size:clamp(2rem,4.5vw,4rem);line-height:.94;letter-spacing:-.03em}
+h1 i,h2 i,.serif i{font-style:italic}
+p{font-size:clamp(1.0625rem,.95rem + .35vw,1.1875rem);line-height:1.6;max-width:62ch}
+.narrow{max-width:38ch}
+.muted{color:var(--muted)}
+
+.eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.875rem;font-weight:500;letter-spacing:0;margin-bottom:clamp(1.5rem,3vw,2.5rem);max-width:none}
+.eyebrow .tag{font-weight:600}
+.eyebrow .pipe{width:1px;height:.95em;background:var(--muted);flex:none}
+.eyebrow .name{color:var(--muted)}
+
+.sec-head{display:grid;gap:clamp(1.5rem,4vw,4rem);margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+@media(min-width:1025px){
+  .sec-head{grid-template-columns:1.15fr .85fr;align-items:end}
+  .sec-head .copy{justify-self:end}
+}
+
+/* ————————————————————————————— controls ————————————————————————————— */
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  padding:1rem 1.9rem;border-radius:999px;background:var(--figure);color:var(--field);
+  font-size:.95rem;font-weight:700;line-height:1;white-space:nowrap;
+  transition:background-color .3s var(--e-default),color .3s var(--e-default)}
+.pill--sm{padding:.72rem 1.3rem;font-size:.875rem}
+.pill--xl{padding:1.45rem 3.2rem;font-size:1.05rem}
+.lbl{display:block;position:relative;overflow:hidden}
+.lbl>span{display:block;transition:transform .8s var(--e-quint)}
+.lbl>span+span{position:absolute;inset:0;transform:translateY(105%)}
+@media(hover:hover){
+  .pill:hover .lbl>span:first-child{transform:translateY(-105%)}
+  .pill:hover .lbl>span+span{transform:translateY(0)}
+}
+
+.ul-link{position:relative;display:inline-block;padding-bottom:.3rem;overflow:hidden;font-size:.95rem;font-weight:600}
+.ul-link::before,.ul-link::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transition:transform .7s var(--e-quint)}
+.ul-link::after{transform:translateX(-110%);transition-delay:.35s}
+@media(hover:hover){
+  .ul-link:hover::before{transform:translateX(110%)}
+  .ul-link:hover::after{transform:translateX(0)}
+}
+
+/* ————————————————————————————— nav ————————————————————————————— */
+.nav{position:fixed;inset-inline:0;top:0;z-index:60;pointer-events:none;
+  transform:translateY(0);transition:transform .3s var(--e-default)}
+.nav.hide{transform:translateY(-105%)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.85rem var(--gutter);border-bottom:1px solid transparent;
+  transition:background-color .3s var(--e-default),border-color .3s var(--e-default)}
+.nav.filled .nav-inner{background:color-mix(in srgb,var(--field) 78%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule)}
+.nav a,.nav button{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:.75rem}
+.mark{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;border:1px solid var(--rule);background:#fff}
+.mark img{width:100%;height:100%;object-fit:cover}
+.lockup{line-height:1}
+.lockup .serif{font-size:1.3rem;letter-spacing:-.02em;display:block}
+.lockup small{display:block;font-size:.75rem;font-weight:500;color:var(--muted);margin-top:.2rem}
+.nav-links{display:flex;align-items:center;gap:clamp(1.2rem,2vw,2rem)}
+.nav-links a{font-size:.9rem;font-weight:500}
+.burger{display:none;width:44px;height:44px;position:relative;border-radius:50%}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--figure);transition:transform .3s var(--e-default),top .3s var(--e-default)}
+.burger span:first-child{top:18px}
+.burger span:last-child{top:26px}
+.burger[aria-expanded="true"] span:first-child{top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{top:22px;transform:rotate(-45deg)}
+@media(max-width:1024px){
+  .nav-links{display:none}
+  .burger{display:block}
+}
+
+.overlay{position:fixed;inset:0;z-index:55;background:var(--field);color:var(--figure);
+  display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:6rem var(--gutter) 2rem;
+  transform:translateY(-102%);visibility:hidden;
+  transition:transform .5s var(--e-menu),visibility 0s .5s}
+.overlay.open{transform:translateY(0);visibility:visible;transition:transform .5s var(--e-menu)}
+.overlay a.big{font-family:'Instrument Serif',serif;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.15;letter-spacing:-.02em}
+.overlay .pill{margin-top:auto;align-self:stretch}
+
+.callbar{display:none}
+@media(max-width:640px){
+  .callbar{display:flex;align-items:center;justify-content:center;position:fixed;z-index:50;
+    inset-inline:0;bottom:0;padding:1rem;background:var(--figure);color:var(--field);
+    font-weight:700;font-size:1rem;transform:translateY(102%);transition:transform .3s var(--e-default)}
+  .callbar.show{transform:translateY(0)}
+}
+
+/* ————————————————————————————— hero ————————————————————————————— */
+.hero{padding-top:clamp(8rem,18vh,12rem);padding-bottom:var(--sec-pad)}
+.hero-grid{display:grid;gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+@media(min-width:1025px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero .sub{margin-top:clamp(1.5rem,3vw,2.25rem);color:var(--muted);max-width:44ch}
+.hero-cta{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap;margin-top:clamp(1.8rem,3.5vw,2.75rem)}
+
+.plate{border-radius:30px;padding:clamp(1.6rem,3vw,2.6rem)}
+.plate-row{padding-block:clamp(1.3rem,2.2vw,1.9rem)}
+.plate-row+.plate-row{border-top:1px solid var(--rule)}
+.plate-row .who{font-family:'Instrument Serif',serif;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.02em;line-height:1.05;color:var(--figure)}
+.plate-row .what{margin-top:.5rem;font-size:.95rem;color:var(--muted);max-width:none}
+.plate-row .when{display:inline-block;margin-top:.9rem;padding:.42rem .9rem;border:1px solid rgba(63,66,71,.22);border-radius:24px;font-size:.8rem;font-weight:600;color:var(--ink)}
+
+/* ————————————————————————————— trust strip ————————————————————————————— */
+.strip{padding-block:clamp(3rem,7vh,5rem)}
+.strip .wrap{border-block:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding-block:clamp(2.2rem,4vw,3.2rem)}
+.stat b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.4rem,4vw,3.5rem);line-height:.87;letter-spacing:-.03em}
+.stat span{display:block;margin-top:.7rem;font-size:.85rem;font-weight:500;color:var(--muted);max-width:16ch}
+@media(max-width:640px){.strip .wrap{grid-template-columns:repeat(2,1fr);gap:2rem 1rem}}
+
+/* ————————————————————————————— care rows ————————————————————————————— */
+.rows li{display:flex;align-items:baseline;gap:clamp(1rem,3vw,2.5rem);padding-block:clamp(1.6rem,3vw,3rem);border-top:1px solid var(--rule)}
+.rows li:last-child{border-bottom:1px solid var(--rule)}
+.rows .idx{font-size:.8rem;font-weight:700;color:var(--muted);flex:none;width:2.2rem}
+.rows .nm{font-family:'Instrument Serif',serif;font-size:clamp(1.45rem,2.6vw,2.2rem);letter-spacing:-.02em;line-height:1.05}
+
+/* ————————————————————————————— islands ————————————————————————————— */
+.island{border-radius:30px;padding:clamp(2.2rem,6vw,5rem)}
+.island h2{color:var(--figure)}
+.island-light p{color:var(--ink)}
+.island-light .muted,.island-light .eyebrow .name{color:var(--muted-on-light)}
+
+/* ————————————————————————————— saturday act ————————————————————————————— */
+.runway{height:190vh;position:relative}
+.sat-stick{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-block:6rem 3rem}
+.sat-copy{margin-bottom:clamp(2rem,4vh,3rem)}
+.sat-copy.stacked{display:grid}
+.sat-copy.stacked>p{grid-area:1/1}
+.sat-copy>p{max-width:56ch}
+.sat-copy>p+p{margin-top:1.2rem}
+.sat-copy.stacked>p+p{margin-top:0}
+
+.week{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--rule)}
+.day{padding:1.4rem .6rem 1.7rem;border-left:1px solid var(--rule)}
+.day:first-child{border-left:0}
+.day b{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;transition:color .3s var(--e-default)}
+.day span{display:block;margin-top:.7rem;font-size:.74rem;font-weight:500;line-height:1.4;color:var(--muted);max-width:none}
+.day.lit b{color:var(--leaf-live)}
+@media(max-width:640px){
+  .week{grid-template-columns:1fr}
+  .day{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-left:0;border-top:1px solid var(--rule);padding:.95rem .2rem}
+  .day:first-child{border-top:0}
+  .day span{margin-top:0;text-align:right}
+}
+.resolve{margin-top:clamp(2.2rem,5vh,3.5rem);font-size:clamp(1.6rem,3.4vw,2.7rem);line-height:1.12;letter-spacing:-.02em;max-width:24ch}
+
+/* reduced-motion / static rendering of the act */
+.reduced .runway{height:auto}
+.reduced .sat-stick{position:static;min-height:0;overflow:visible;padding-block:0}
+
+/* ————————————————————————————— modalities ————————————————————————————— */
+.cards{display:grid;gap:clamp(1rem,2vw,1.5rem)}
+@media(min-width:1025px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:641px) and (max-width:1024px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{border-radius:30px;overflow:hidden;display:flex;flex-direction:column;
+  transition:background-color .3s var(--e-default),color .3s var(--e-default)}
+@media(min-width:641px){.card{aspect-ratio:.73}}
+.card figure{position:relative;flex:none;height:52%;overflow:hidden}
+@media(max-width:640px){.card figure{height:auto;aspect-ratio:16/10}}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--e-quint)}
+.card figure .ramp{position:absolute;inset:auto 0 -1px 0;height:70%;background:var(--ramp-well);pointer-events:none;transition:opacity .3s var(--e-default)}
+.card-body{display:flex;flex-direction:column;flex:1;gap:.7rem;padding:clamp(1.3rem,2vw,1.7rem)}
+.card-body h3{font-size:clamp(1.45rem,2vw,1.8rem);letter-spacing:-.02em;line-height:1}
+.card-body p{font-size:.92rem;line-height:1.5;max-width:none}
+.card .cap{margin-top:auto;font-size:.72rem;font-weight:500}
+.card--img{background:var(--well);color:var(--porcelain)}
+.card--img .card-body p{color:rgba(233,231,226,.82)}
+.card--img .cap{color:rgba(233,231,226,.62)}
+.card--type{background:#dfdcd5;color:var(--ink);justify-content:flex-end}
+.card--type h3{color:var(--navy);font-size:clamp(1.7rem,2.4vw,2.2rem)}
+.card--type .card-body{justify-content:flex-end}
+@media(hover:hover){
+  .card--img:hover{background:#131b30}
+  .card--img:hover figure img{transform:scale(1.05)}
+  .card--type:hover{background:var(--navy);color:rgba(233,231,226,.82)}
+  .card--type:hover h3{color:var(--porcelain)}
+}
+.cupping-list{margin-top:clamp(2.5rem,5vw,4rem)}
+.cupping-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.2rem;padding-block:1.1rem;border-top:1px solid var(--rule)}
+.cupping-list li:last-child{border-bottom:1px solid var(--rule)}
+.cupping-list b{font-size:.95rem;font-weight:600}
+.cupping-list span{font-size:.92rem;color:var(--muted)}
+
+/* ————————————————————————————— doctors ————————————————————————————— */
+.doc-grid{display:grid;gap:clamp(2rem,4vw,4rem);align-items:center}
+@media(min-width:1025px){
+  .doc-grid{grid-template-columns:.8fr 1.2fr}
+  .doc-grid.flip{grid-template-columns:1.2fr .8fr}
+  .doc-grid.flip .doc-photo{order:2}
+}
+.doc-photo{position:relative;border-radius:30px;overflow:hidden}
+.doc-photo img{width:100%;height:auto}
+.doc-photo .ramp{position:absolute;inset:auto 0 -1px 0;height:55%;background:var(--ramp-navy);pointer-events:none}
+.doc-photo--crop{aspect-ratio:4/5}
+.doc-photo--crop img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.role-line{margin-top:1rem;font-size:.95rem;font-weight:600;max-width:none}
+.doc-body{margin-top:1.4rem}
+.doc-body p+p{margin-top:1rem}
+.island-dark .doc-body p{color:rgba(233,231,226,.85)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.chips li{padding:.55rem 1rem;border:1px solid var(--rule);border-radius:24px;font-size:.8rem;font-weight:500;line-height:1.35}
+.island-dark .chips li{border-color:rgba(233,231,226,.22);color:rgba(233,231,226,.85)}
+.sec-lee{border-block:1px solid var(--rule)}
+.sec-lee .chips li{border-color:rgba(63,66,71,.22);color:var(--ink)}
+.sec-lee .doc-body p{color:var(--ink)}
+
+/* ————————————————————————————— insurance ————————————————————————————— */
+.ins-row{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(1.5rem,4vw,3.5rem);
+  border-top:1px solid var(--leaf-pale);padding-top:clamp(2rem,4vw,3rem);margin-top:clamp(2rem,4vw,3rem)}
+.badge{border-radius:24px;background:var(--porcelain);padding:.4rem .6rem}
+.badge img{width:120px;height:auto;mix-blend-mode:multiply;filter:grayscale(1);opacity:.6;
+  transition:filter .3s var(--e-default),opacity .3s var(--e-default)}
+@media(hover:hover){.badge:hover img{filter:grayscale(0);opacity:1}}
+.forms{margin-top:clamp(2.5rem,5vw,4rem);max-width:640px}
+.forms li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:1.1rem;border-top:1px solid var(--rule)}
+.forms li:last-child{border-bottom:1px solid var(--rule)}
+.forms b{font-size:.95rem;font-weight:600}
+.forms span{font-size:.85rem;color:var(--muted);flex:none}
+
+/* ————————————————————————————— reviews ————————————————————————————— */
+.rating{font-size:1rem;font-weight:600;margin-bottom:clamp(2rem,4vw,3rem);max-width:none}
+.review{padding-block:clamp(1.8rem,3.5vw,2.8rem);border-top:1px solid var(--rule)}
+.review:last-of-type{border-bottom:1px solid var(--rule)}
+.review blockquote p{font-family:'Instrument Serif',serif;font-size:clamp(1.35rem,2.3vw,1.9rem);line-height:1.3;letter-spacing:-.015em;max-width:52ch}
+.review figcaption{margin-top:1.1rem;font-size:.9rem;font-weight:600}
+.review figcaption span{color:var(--muted);font-weight:500}
+
+/* ————————————————————————————— book ————————————————————————————— */
+.book{text-align:center}
+.book .eyebrow{justify-content:center}
+.book h2{font-size:clamp(2.5rem,6vw,5.5rem);line-height:.94;letter-spacing:-.035em;margin-inline:auto;max-width:14ch}
+.book .sub{margin:clamp(1.5rem,3vw,2.2rem) auto 0;color:var(--muted);max-width:52ch}
+.tel-display{display:inline-block;margin-top:clamp(2.5rem,5vw,4rem);font-family:'Instrument Serif',serif;
+  font-size:clamp(2.6rem,8vw,6.5rem);line-height:.9;letter-spacing:-.03em;color:var(--figure)}
+.book .pill{margin-top:clamp(1.8rem,3.5vw,2.6rem)}
+.book-alt{display:flex;justify-content:center;gap:2.2rem;flex-wrap:wrap;margin-top:clamp(1.8rem,3vw,2.5rem)}
+
+/* ————————————————————————————— footer ————————————————————————————— */
+.footer{position:relative;overflow:hidden;padding-top:var(--sec-pad);padding-bottom:clamp(2rem,4vh,3rem)}
+.disc{position:absolute;left:50%;top:22%;width:170vw;aspect-ratio:1;border-radius:50%;
+  transform:translateX(-50%);background:linear-gradient(180deg,#2a2b35,#010203);pointer-events:none}
+.footer .wrap{position:relative}
+.foot-mark{display:flex;justify-content:center;margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+.foot-cols{display:grid;gap:clamp(2rem,4vw,3rem);padding-block:clamp(2.5rem,5vw,4rem)}
+@media(min-width:641px){
+  .foot-cols{grid-template-columns:repeat(3,1fr)}
+  .foot-cols>div+div{border-left:1px solid var(--rule-on-dark);padding-left:clamp(1.5rem,3vw,2.5rem)}
+}
+@media(max-width:640px){.foot-cols>div+div{border-top:1px solid var(--rule-on-dark);padding-top:1.6rem}}
+.foot-cols h3{font-family:'Inter Tight',sans-serif;font-size:.875rem;font-weight:600;color:var(--muted-on-dark);margin-bottom:1.1rem}
+.foot-cols p,.foot-cols a{font-size:.98rem;line-height:1.65;max-width:none;color:var(--porcelain)}
+.foot-cols .muted{color:var(--muted-on-dark)}
+.foot-cols .ul-link{margin-top:.9rem;font-size:.9rem}
+.foot-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.8rem 2rem;
+  border-top:1px solid var(--rule-on-dark);padding-top:1.6rem}
+.foot-bar .serif{font-size:1.25rem;letter-spacing:-.02em}
+.foot-bar p{font-size:.85rem;color:var(--muted-on-dark);max-width:none}
+
+/* footer is always the western front door — pin its roles */
+.footer{--figure:#e9e7e2;--muted:rgba(233,231,226,.62);--rule:rgba(233,231,226,.15);color:var(--porcelain)}
+
+/* ————————————————————————————— split lines ————————————————————————————— */
+.line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.line-in{display:block;will-change:transform}
+.w{display:inline-block}
+
+/* QA (stage 06): touch-target floor. Interactive CONTROLS get 44px on coarse
+   pointers. Inline text links are left alone — WCAG 2.5.8 exempts links in a
+   sentence, and forcing them would break the text flow the spec designed. */
+@media (pointer:coarse){
+  button,[role="button"],.brand,.tel-display,.ul-link{
+    min-height:44px;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+
+  <!-- ————— nav ————— -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Chung &amp; Lee — back to top">
+        <span class="mark"><img src="assets/img/logo-caduceus.jpg" alt="" width="28" height="28"></span>
+        <span class="lockup"><span class="serif">Chung &amp; Lee</span><small>Arcadia</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Site">
+        <a href="#care">Care</a>
+        <a href="#saturday">Saturday</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#insurance">Insurance</a>
+        <a class="pill pill--sm" href="tel:+16266236191"><span class="lbl"><span>Book a visit</span><span aria-hidden="true">Book a visit</span></span></a>
+      </nav>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="overlay" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- mobile overlay -->
+  <div class="overlay" id="overlay">
+    <a class="big" href="#care">Care</a>
+    <a class="big" href="#saturday">Saturday</a>
+    <a class="big" href="#doctors">Doctors</a>
+    <a class="big" href="#insurance">Insurance</a>
+    <a class="big" href="#book">Book</a>
+    <a class="pill" href="tel:+16266236191"><span class="lbl"><span>Call (626) 623-6191</span><span aria-hidden="true">Call (626) 623-6191</span></span></a>
+  </div>
+
+  <a class="callbar" id="callbar" href="tel:+16266236191">Call (626) 623-6191</a>
+
+  <main id="top">
+
+    <!-- ————— 6.2 hero (west) ————— -->
+    <section class="hero" data-door="west" aria-label="Introduction">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-hero="eyebrow"><span class="tag">Arcadia, CA</span><span class="pipe" aria-hidden="true"></span><span class="name">Since 1995</span></p>
+          <h1 data-hero="title">Always caring.<br><i>Always</i> here.</h1>
+          <p class="sub" data-hero="sub">An all-encompassing primary care practice in Arcadia, with an emphasis on preventative care and treatment — and an acupuncture practice under the same roof. We specialize in adapting ancient medicine modalities for modern health care.</p>
+          <div class="hero-cta" data-hero="cta">
+            <a class="pill magnetic" href="tel:+16266236191"><span class="lbl"><span>Call (626) 623-6191</span><span aria-hidden="true">Call (626) 623-6191</span></span></a>
+            <a class="ul-link" href="#care">What we treat</a>
+          </div>
+        </div>
+        <div class="plate island-light" role="group" aria-label="The practice at a glance">
+          <div class="plate-row" data-hero="row">
+            <p class="who serif">Wen-Che Chung, MD</p>
+            <p class="what">Internal &amp; integrative medicine</p>
+            <span class="when">Mon – Fri</span>
+          </div>
+          <div class="plate-row" data-hero="row">
+            <p class="who serif">Kuoting Lee, L.Ac., DAIM</p>
+            <p class="what">Acupuncture &amp; oriental medicine</p>
+            <span class="when">Saturday</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ————— 6.3 trust strip (west) ————— -->
+    <section class="strip" data-door="west" aria-label="The record, in numbers">
+      <div class="wrap" data-rv-group>
+        <div class="stat"><b><span data-count="30">30</span>+</b><span>years serving the San Gabriel Valley</span></div>
+        <div class="stat"><b><span data-count="2">2</span></b><span>doctors, two traditions</span></div>
+        <div class="stat"><b><span data-count="4">4</span></b><span>insurance carriers accepted</span></div>
+        <div class="stat"><b><span data-count="6">6</span></b><span>days a week</span></div>
+      </div>
+    </section>
+
+    <!-- ————— 6.4 primary care (west) ————— -->
+    <section id="care" data-door="west" aria-labelledby="care-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="tag">West</span><span class="pipe" aria-hidden="true"></span><span class="name">Internal medicine</span></p>
+            <h2 id="care-h" data-rv="lines">Highly personalized primary care for <i>adults</i>.</h2>
+          </div>
+          <p class="copy narrow muted" data-rv="fade">Our primary care practice has been serving the Greater San Gabriel area since 1995. We built it on the values of all-encompassing primary care with an emphasis on preventative care and treatment.</p>
+        </div>
+        <ul class="rows" data-rv-group>
+          <li><span class="idx">01</span><span class="nm">Internal medicine and primary care</span></li>
+          <li><span class="idx">02</span><span class="nm">Wellness visits and rehabilitation</span></li>
+          <li><span class="idx">03</span><span class="nm">Preventative medicine</span></li>
+          <li><span class="idx">04</span><span class="nm">Geriatrics</span></li>
+          <li><span class="idx">05</span><span class="nm">Hormone replacement therapy</span></li>
+          <li><span class="idx">06</span><span class="nm">IV vitamin therapy</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ————— 6.5 preventative (west, porcelain island) ————— -->
+    <section data-door="west" aria-labelledby="prev-h">
+      <div class="wrap">
+        <div class="island island-light" data-rv="fade">
+          <p class="eyebrow"><span class="tag">West</span><span class="pipe" aria-hidden="true"></span><span class="name">Preventative &amp; executive health</span></p>
+          <h2 id="prev-h" data-rv="lines">Medicine that gets ahead of the <i>problem</i>.</h2>
+          <p style="margin-top:1.6rem;max-width:56ch">Board certified in internal medicine, and a specialist in concierge medicine and executive health. Dr. Chung practices internal and integrative medicine focusing on preventative medicine, anti-aging, hormone replacement therapy, and IV vitamin optimizations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ————— 6.6 saturday — the pinned inversion act ————— -->
+    <section class="runway" id="saturday" data-door="west" data-act aria-labelledby="sat-h">
+      <div class="sat-stick">
+        <div class="wrap" style="width:100%">
+          <p class="eyebrow"><span class="tag">The hinge</span><span class="pipe" aria-hidden="true"></span><span class="name">Monday through Saturday</span></p>
+          <div class="sat-copy" id="sat-copy">
+            <p id="copy-west">Monday through Friday, this is a primary care practice. Physical examinations, preventative medicine, chronic conditions, the long relationship with a doctor who knows your history.</p>
+            <p id="copy-east">On Saturday the same rooms become an acupuncture clinic. Same practice, same records, same two doctors talking to each other about you.</p>
+          </div>
+          <div class="week" id="week" role="group" aria-label="Weekly schedule">
+            <div class="day wd"><b>MON</b><span>9:00 am – 5:00 pm</span></div>
+            <div class="day wd"><b>TUE</b><span>9:00 am – 5:00 pm</span></div>
+            <div class="day wd"><b>WED</b><span>9:00 am – 5:00 pm</span></div>
+            <div class="day wd"><b>THU</b><span>9:00 am – 5:00 pm</span></div>
+            <div class="day wd"><b>FRI</b><span>9:00 am – 5:00 pm</span></div>
+            <div class="day sat" id="day-sat"><b>SAT</b><span>Acupuncture only</span></div>
+            <div class="day sun" id="day-sun"><b>SUN</b><span>—</span></div>
+          </div>
+          <h2 class="resolve serif" id="sat-h">One practice with <i>two doors</i> — and they open onto the same room.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ————— 6.7 acupuncture (east) ————— -->
+    <section data-door="east" aria-labelledby="acu-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="tag">East</span><span class="pipe" aria-hidden="true"></span><span class="name">Oriental medicine</span></p>
+            <h2 id="acu-h" data-rv="lines">The bridge to health is a continuous <i>journey</i>.</h2>
+          </div>
+          <div class="copy" data-rv="fade">
+            <p class="narrow muted">We specialize in adapting ancient medicine modalities for modern health care. We help patients reach their health goals through preventative and restorative Oriental medicine — acupuncture, cupping, herbal supplements, nutrition, and lifestyle modifications — to restore balance in the body.</p>
+          </div>
+        </div>
+        <p style="max-width:56ch" data-rv="fade">Acupuncture involves the insertion of hair-thin, sterile needles into different points in the body by licensed, trained acupuncturists. It's believed the body has an innate mechanism that allows it to balance and heal itself, yet injury, illness, stress, and lifestyle choices can create blocks and imbalances.</p>
+      </div>
+    </section>
+
+    <!-- ————— 6.8 modalities (east) ————— -->
+    <section data-door="east" aria-labelledby="mod-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="tag">East</span><span class="pipe" aria-hidden="true"></span><span class="name">What that includes</span></p>
+        <h2 id="mod-h" class="sr-only">What that includes</h2>
+        <div class="cards" data-rv-group>
+          <article class="card card--img">
+            <figure><img src="assets/img/svc-electro-acupuncture.jpg" alt="Electro-acupuncture treatment" width="1024" height="657" loading="lazy"><span class="ramp" aria-hidden="true"></span></figure>
+            <div class="card-body">
+              <h3>Electro-acupuncture</h3>
+              <p>Needles placed in the scalp or body, then connected to electro-stimulation. Used for headache, dizziness, tinnitus, facial spasm, stroke and aphasia.</p>
+              <p class="cap">Practice service imagery</p>
+            </div>
+          </article>
+          <article class="card card--img">
+            <figure><img src="assets/img/svc-cupping.jpg" alt="Cupping therapy on a patient's back" width="1024" height="683" loading="lazy"><span class="ramp" aria-hidden="true"></span></figure>
+            <div class="card-body">
+              <h3>Cupping</h3>
+              <p>Suction on the skin by glass, ceramic, bamboo or plastic cup. Four methods practised here: air, fire, running and flash.</p>
+              <p class="cap">Practice service imagery</p>
+            </div>
+          </article>
+          <article class="card card--img">
+            <figure><img src="assets/img/svc-ear-seeds.jpg" alt="Auriculotherapy ear seeds being applied" width="1024" height="683" loading="lazy"><span class="ramp" aria-hidden="true"></span></figure>
+            <div class="card-body">
+              <h3>Auriculotherapy</h3>
+              <p>Ear seeds put light pressure on specific points. In TCM the ear is a microsystem of the whole body.</p>
+              <p class="cap">Practice service imagery</p>
+            </div>
+          </article>
+          <article class="card card--type">
+            <div class="card-body">
+              <h3 class="serif">Aromatherapy</h3>
+              <p>Aromatic essential oils used medicinally through diffusers, massage and topical application at the clinic.</p>
+            </div>
+          </article>
+          <article class="card card--type">
+            <div class="card-body">
+              <h3 class="serif">Infrared light therapy</h3>
+              <p>Low-level infrared your body feels as heat; mitochondria absorb it and produce more energy, helping skin and muscle tissue repair.</p>
+            </div>
+          </article>
+          <article class="card card--type">
+            <div class="card-body">
+              <h3 class="serif">Herbal medicine</h3>
+              <p>Raw herbs, powders or pills prescribed by condition, made from leaves, roots or flowers.</p>
+            </div>
+          </article>
+        </div>
+        <ul class="cupping-list" data-rv-group>
+          <li><b>Air cupping</b><span>suction only</span></li>
+          <li><b>Fire cupping</b><span>suction with controlled medicinal bleeding</span></li>
+          <li><b>Running cupping</b><span>suctioned cups moved over oiled skin</span></li>
+          <li><b>Flash cupping</b><span>quick repeated suction and release</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ————— 6.9 dr. chung (west island on east canvas) ————— -->
+    <section id="doctors" data-door="east" aria-labelledby="chung-h">
+      <div class="wrap">
+        <div class="island island-dark" data-rv="fade">
+          <div class="doc-grid">
+            <div class="doc-photo">
+              <img src="assets/img/dr-wen-che-chung.jpg" alt="Dr. Wen-Che Chung, MD" width="602" height="602" loading="lazy">
+              <span class="ramp" aria-hidden="true"></span>
+            </div>
+            <div>
+              <p class="eyebrow"><span class="tag">West</span><span class="pipe" aria-hidden="true"></span><span class="name">The physician</span></p>
+              <h2 id="chung-h">Wen-Che <i>Chung</i>, MD</h2>
+              <p class="role-line">Board certified physician</p>
+              <div class="doc-body">
+                <p>Board certified in Internal Medicine and a specialist in concierge medicine and executive health. Dr. Chung completed his medical residency at LAC+USC Medical Center, has worked at Optum/Magan Medical Clinic, and has been affiliated with many medical centers in the San Gabriel Valley. He is a Diplomate of the American Board of Internal Medicine and has received numerous awards and recognition as a top doctor in his field.</p>
+              </div>
+              <ul class="chips">
+                <li>American Board of Internal Medicine — certified since 1996</li>
+                <li>Residency — LAC+USC Medical Center</li>
+                <li>MD — China Medical University, Taichung, Taiwan</li>
+                <li>Approved supervisor of physician assistants</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ————— 6.10 dr. lee (east, mirrored) ————— -->
+    <section class="sec-lee" data-door="east" aria-labelledby="lee-h">
+      <div class="wrap">
+        <div class="doc-grid flip">
+          <div class="doc-photo doc-photo--crop" data-rv="fade">
+            <img src="assets/img/dr-kuoting-lee.jpg" alt="Dr. Kuoting Lee, L.Ac., DAIM" width="683" height="1024" loading="lazy">
+          </div>
+          <div>
+            <p class="eyebrow"><span class="tag">East</span><span class="pipe" aria-hidden="true"></span><span class="name">The acupuncturist</span></p>
+            <h2 id="lee-h" data-rv="lines">Kuoting <i>Lee</i>, L.Ac., DAIM</h2>
+            <p class="role-line">Licensed acupuncturist and integrated medicine doctor</p>
+            <div class="doc-body" data-rv="fade">
+              <p>Dr. Lee is a board certified acupuncturist and integrated medicine doctor who has provided care in the USA and Taiwan for over ten years. Her background as a western medicine doctor and biochemical researcher, combined with a studied understanding of the relationship of mind, body and spirit, lends a unique depth to her approach as a healer.</p>
+              <p>Her treatment experience covers pain management, insomnia, shingles, eczema, gout and menopausal syndrome, with a special focus on digestive, autoimmune, and mental-emotional conditions. Her philosophy is to combine western medicine and Chinese medicine to provide an advanced level of care.</p>
+            </div>
+            <ul class="chips" data-rv-group>
+              <li>Doctor of Integrated Medicine — Alhambra Medical University</li>
+              <li>MD — Kaohsiung Medical University, Taiwan</li>
+              <li>M.S. Acupuncture &amp; Oriental Medicine — Alhambra Medical University</li>
+              <li>M.S. Biotechnology — National Cheng Kung University, Taiwan</li>
+              <li>B.S. Biology — California State LA</li>
+              <li>Licensed occupational therapist</li>
+              <li>Clean needle technique</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ————— 6.11 insurance (east) ————— -->
+    <section id="insurance" data-door="east" aria-labelledby="ins-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="tag">Both doors</span><span class="pipe" aria-hidden="true"></span><span class="name">Coverage</span></p>
+            <h2 id="ins-h" data-rv="lines">We accept most <i>insurance</i>.</h2>
+          </div>
+          <p class="copy narrow muted" data-rv="fade">Please call us to confirm that we accept your insurance provider.</p>
+        </div>
+        <div class="ins-row" data-rv-group>
+          <span class="badge"><img src="assets/img/ins-aetna.jpg" alt="Aetna" width="300" height="58" loading="lazy"></span>
+          <span class="badge"><img src="assets/img/ins-bluecross.jpg" alt="BlueCross BlueShield" width="300" height="62" loading="lazy"></span>
+          <span class="badge"><img src="assets/img/ins-cigna.jpg" alt="Cigna" width="300" height="125" loading="lazy"></span>
+          <span class="badge"><img src="assets/img/ins-unitedhealthcare.jpg" alt="United Healthcare" width="300" height="94" loading="lazy"></span>
+        </div>
+        <ul class="forms" data-rv-group>
+          <li><b>Patient information form</b><span>available at the clinic</span></li>
+          <li><b>Insurance consent form</b><span>available at the clinic</span></li>
+          <li><b>Patient medical checklist</b><span>available at the clinic</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ————— 6.12 reviews (east) ————— -->
+    <section data-door="east" aria-labelledby="rev-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="tag">Patients</span><span class="pipe" aria-hidden="true"></span><span class="name">In their words</span></p>
+        <h2 id="rev-h" class="sr-only">In their words</h2>
+        <p class="rating" data-rv="fade"><span class="star" aria-hidden="true">★</span> 5.0 · 13 reviews on Yelp</p>
+        <figure class="review" data-rv="fade">
+          <blockquote><p>"I've been seeing Dr. Chung for many years following him from Covina to his practice in Arcadia. He is thorough and extremely knowledgeable, and takes the time with his patients to answer each of their questions in depth."</p></blockquote>
+          <figcaption>Sandy D. <span>· on Yelp</span></figcaption>
+        </figure>
+        <figure class="review" data-rv="fade">
+          <blockquote><p>"Dr. Lee is a great acupuncturist. She takes care in her profession — I definitely recommend her for any type of acupuncture treatment."</p></blockquote>
+          <figcaption>Elwin C. <span>· on Yelp</span></figcaption>
+        </figure>
+        <figure class="review" data-rv="fade">
+          <blockquote><p>"We have been patients of Dr. Chung for over a decade. He is our only doctor that we can trust because he is so knowledgeable, has a good heart, and is willing to listen to all of your concerns."</p></blockquote>
+          <figcaption>Clouds L. <span>· on Yelp</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ————— 6.13 book (returns west) ————— -->
+    <section class="book" id="book" data-door="west" aria-labelledby="book-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="tag">Always here</span><span class="pipe" aria-hidden="true"></span><span class="name">Book</span></p>
+        <h2 id="book-h" data-rv="lines">Call, and we'll <i>find</i> you a time.</h2>
+        <p class="sub" data-rv="fade">There is no online scheduler. Call the office at (626) 623-6191 or email info@pcpdrchung.com and we'll make the appointment. Monday through Friday 9:00 am – 5:00 pm; Saturday is acupuncture only.</p>
+        <a class="tel-display" href="tel:+16266236191" data-rv="fade">(626) 623-6191</a><br>
+        <a class="pill pill--xl magnetic" href="tel:+16266236191" data-rv="fade"><span class="lbl"><span>Call (626) 623-6191</span><span aria-hidden="true">Call (626) 623-6191</span></span></a>
+        <div class="book-alt" data-rv="fade">
+          <a class="ul-link" href="tel:+16267108766">(626) 710-8766</a>
+          <a class="ul-link" href="mailto:info@pcpdrchung.com">info@pcpdrchung.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ————— 6.14 contact + footer (west) ————— -->
+  <footer class="footer" data-door="west" aria-label="Contact and details">
+    <div class="disc" id="disc" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow"><span class="tag">Find us</span><span class="pipe" aria-hidden="true"></span><span class="name">Arcadia</span></p>
+      <div class="foot-mark">
+        <span class="mark"><img src="assets/img/logo-caduceus.jpg" alt="" width="28" height="28" loading="lazy"></span>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h3>Visit</h3>
+          <p>909 South Santa Anita Ave, Suite B<br>Arcadia, CA 91006</p>
+          <a class="ul-link" href="https://maps.google.com/?q=909+S+Santa+Anita+Ave+Suite+B+Arcadia+CA+91006" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <p>Mon – Fri · 9:00 am – 5:00 pm</p>
+          <p class="muted">Saturday · acupuncture only</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href="tel:+16266236191">(626) 623-6191</a><br>
+             <a href="tel:+16267108766">(626) 710-8766</a><br>
+             <span class="muted">Fax (915) 642-9573</span><br>
+             <a href="mailto:info@pcpdrchung.com">info@pcpdrchung.com</a></p>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span class="serif">Chung &amp; Lee</span>
+        <p>Always caring, always here.</p>
+        <p>© 2026 Wenche Chung, MD &amp; Kuoting Lee, L.Ac. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  if(!(window.gsap && window.ScrollTrigger)) return;   // offline: static page stays fully readable
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
+
+  var page = document.getElementById('page');
+  var nav = document.getElementById('nav');
+  var doorState = 'west';
+
+  function setDoor(d, fast){
+    if(d === doorState) return;
+    doorState = d;
+    page.style.setProperty('--inv-dur', fast ? '.35s' : '.6s');
+    page.classList.toggle('east', d === 'east');
+  }
+
+  /* ————— line splitter (no SplitText) ————— */
+  function splitLines(el){
+    if(el._lines) return el._lines;
+    var frag = document.createDocumentFragment();
+    var lastSpan = null;
+    function addWord(text, wrapTag){
+      var s = document.createElement('span'); s.className = 'w'; s._sp = false;
+      if(wrapTag){
+        var inner = document.createElement(wrapTag);
+        inner.textContent = text; s.appendChild(inner);
+      } else { s.textContent = text; }
+      frag.appendChild(s);
+      lastSpan = s;
+    }
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType === 3){
+        n.textContent.split(/(\s+)/).forEach(function(tok){
+          if(!tok) return;
+          if(/^\s+$/.test(tok)){
+            if(lastSpan) lastSpan._sp = true;
+            frag.appendChild(document.createTextNode(' '));
+          } else { addWord(tok, null); }
+        });
+      } else if(n.nodeName === 'BR'){
+        frag.appendChild(document.createElement('br'));
+      } else {
+        var tag = n.nodeName.toLowerCase();
+        var words = n.textContent.split(/\s+/).filter(Boolean);
+        words.forEach(function(w2, i){
+          addWord(w2, tag);
+          if(i < words.length - 1){
+            lastSpan._sp = true;
+            frag.appendChild(document.createTextNode(' '));
+          }
+        });
+      }
+    });
+    el.textContent = '';
+    el.appendChild(frag);
+    var ws = Array.prototype.slice.call(el.querySelectorAll('.w'));
+    var groups = [], top = null, cur = null;
+    ws.forEach(function(w){
+      if(w.offsetTop !== top){ top = w.offsetTop; cur = []; groups.push(cur); }
+      cur.push(w);
+    });
+    var lines = groups.map(function(group){
+      var line = document.createElement('span'); line.className = 'line';
+      var inner = document.createElement('span'); inner.className = 'line-in';
+      line.appendChild(inner);
+      group[0].parentNode.insertBefore(line, group[0]);
+      group.forEach(function(w){
+        inner.appendChild(w);
+        if(w._sp) inner.appendChild(document.createTextNode(' '));
+      });
+      return inner;
+    });
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeName === 'BR' || n.nodeType === 3) el.removeChild(n);
+    });
+    el._lines = lines;
+    return lines;
+  }
+
+  var mm = gsap.matchMedia();
+
+  /* ————— door-state observers (both modes; color change only) ————— */
+  function initDoorTriggers(instant){
+    document.querySelectorAll('[data-door]').forEach(function(sec){
+      if(sec.hasAttribute('data-act') && !instant) return;   // the act drives itself in motion mode
+      ScrollTrigger.create({
+        trigger: sec, start: 'top 55%', end: 'bottom 55%',
+        onToggle: function(self){ if(self.isActive) setDoor(sec.dataset.door, false); }
+      });
+    });
+  }
+
+  /* =================================================================
+     MOTION
+  ================================================================= */
+  mm.add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    reduce: '(prefers-reduced-motion: reduce)',
+    fine:   '(pointer: fine)',
+    mobile: '(max-width: 640px)'
+  }, function(ctx){
+    var c = ctx.conditions;
+
+    /* ————— reduced-motion branch: static, east-final act ————— */
+    if(c.reduce){
+      document.documentElement.classList.add('reduced');
+      var act = document.querySelector('[data-act]');
+      act.dataset.door = 'east';
+      document.getElementById('day-sat').classList.add('lit');
+      initDoorTriggers(true);
+      var onScroll = function(){
+        nav.classList.toggle('filled', window.scrollY > 500);
+        var cb = document.getElementById('callbar');
+        if(cb) cb.classList.toggle('show', window.scrollY > window.innerHeight);
+      };
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+      return function(){ window.removeEventListener('scroll', onScroll); };
+    }
+
+    /* ————— Lenis ————— */
+    var lenis = null, raf = null;
+    if(window.Lenis){
+      lenis = new Lenis({ duration: 1.2 });
+      lenis.on('scroll', ScrollTrigger.update);
+      raf = function(t){ lenis.raf(t * 1000); };
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    /* anchor scrolling through Lenis */
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var target = document.querySelector(a.getAttribute('href'));
+        if(!target) return;
+        e.preventDefault();
+        closeOverlay();
+        if(lenis) lenis.scrollTo(target, { offset: -72, duration: 1.2 });
+        else target.scrollIntoView();
+      });
+    });
+
+    initDoorTriggers(false);
+
+    /* ————— nav hide / fill ————— */
+    ScrollTrigger.create({
+      start: 0, end: 'max',
+      onUpdate: function(self){
+        var y = self.scroll();
+        nav.classList.toggle('hide', self.direction === 1 && y > 200 && !overlayOpen);
+        nav.classList.toggle('filled', y > 500);
+      }
+    });
+
+    /* ————— mobile call bar ————— */
+    if(c.mobile){
+      var hero = document.querySelector('.hero');
+      ScrollTrigger.create({
+        trigger: hero, start: 'bottom top',
+        onEnter: function(){ document.getElementById('callbar').classList.add('show'); },
+        onLeaveBack: function(){ document.getElementById('callbar').classList.remove('show'); }
+      });
+    }
+
+    /* ————— initial hidden states, then split + reveal after fonts ————— */
+    var rvEls = gsap.utils.toArray('[data-rv], [data-rv-group] > *');
+    gsap.set(rvEls, { autoAlpha: 0 });
+    var heroBits = gsap.utils.toArray('[data-hero]');
+    gsap.set(heroBits, { autoAlpha: 0 });
+
+    var satTL = null;
+
+    function build(){
+      /* hero load timeline */
+      var h1 = document.querySelector('[data-hero="title"]');
+      var h1Lines = splitLines(h1);
+      gsap.set(h1, { autoAlpha: 1 });
+      gsap.set(h1Lines, { yPercent: 125 });
+      var heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      heroTl
+        .to('[data-hero="eyebrow"]', { autoAlpha: 1, y: 0, duration: .6, startAt: { y: 14 } }, .1)
+        .to(h1Lines, { yPercent: 0, duration: 1, stagger: .08 }, .25)
+        .to('[data-hero="sub"]', { autoAlpha: 1, y: 0, duration: .8, startAt: { y: 18 } }, .7)
+        .to('[data-hero="cta"]', { autoAlpha: 1, y: 0, duration: .8, startAt: { y: 18 } }, .85)
+        .to('[data-hero="row"]', { autoAlpha: 1, y: 0, duration: .8, stagger: .12, startAt: { y: 24 } }, .8);
+
+      /* line reveals */
+      gsap.utils.toArray('[data-rv="lines"]').forEach(function(el){
+        var lines = splitLines(el);
+        gsap.set(el, { autoAlpha: 1 });
+        gsap.set(lines, { yPercent: 125 });
+        gsap.to(lines, {
+          yPercent: 0, duration: 1, stagger: .08, ease: 'power4.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+      });
+
+      /* fades */
+      gsap.utils.toArray('[data-rv="fade"]').forEach(function(el){
+        gsap.to(el, {
+          autoAlpha: 1, y: 0, duration: .8, ease: 'power4.out', startAt: { y: 24 },
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+      });
+
+      /* grouped rows / cards / chips */
+      gsap.utils.toArray('[data-rv-group]').forEach(function(group){
+        var kids = Array.prototype.slice.call(group.children);
+        gsap.to(kids, {
+          autoAlpha: 1, y: 0, duration: .8, stagger: .08, ease: 'power4.out', startAt: { y: 24 },
+          scrollTrigger: { trigger: group, start: 'top 85%', once: true }
+        });
+      });
+
+      /* count-up stats */
+      gsap.utils.toArray('[data-count]').forEach(function(el){
+        var target = parseInt(el.dataset.count, 10);
+        var obj = { v: 0 };
+        el.textContent = '0';
+        gsap.to(obj, {
+          v: target, duration: 1.6, ease: 'power2.out',
+          onUpdate: function(){ el.textContent = Math.round(obj.v); },
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+        });
+      });
+
+      /* ————— the saturday act ————— */
+      var runway = document.querySelector('[data-act]');
+      var copy = document.getElementById('sat-copy');
+      copy.classList.add('stacked');
+      var copyW = document.getElementById('copy-west');
+      var copyE = document.getElementById('copy-east');
+      var resolve = document.getElementById('sat-h');
+      var resolveLines = splitLines(resolve);
+      var wd = gsap.utils.toArray('#week .wd');
+      var sat = document.getElementById('day-sat');
+      var sun = document.getElementById('day-sun');
+
+      gsap.set(copyE, { autoAlpha: 0 });
+      gsap.set([sat, sun], { opacity: .6 });
+      gsap.set(resolveLines, { yPercent: 125 });
+
+      var flipped = false;
+      satTL = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: runway, start: 'top top', end: 'bottom bottom', scrub: true,
+          snap: {
+            snapTo: function(v){ return (v > .45 && v < .62) ? (v < .55 ? .42 : .66) : v; },
+            duration: { min: .2, max: .5 }, ease: 'power2.inOut'
+          },
+          onUpdate: function(self){
+            var east = self.progress >= .55;
+            if(east !== flipped){
+              flipped = east;
+              sat.classList.toggle('lit', self.progress >= .32);
+              setDoor(east ? 'east' : 'west', true);
+            }
+            sat.classList.toggle('lit', self.progress >= .32);
+          }
+        }
+      });
+      satTL
+        .to(sat, { opacity: 1, duration: .18 }, .32)          /* 2. SAT brightens at the hinge */
+        .to(wd, { opacity: .6, duration: .12, stagger: .012 }, .56) /* 3. after the flip, weekdays dim */
+        .to(copyW, { autoAlpha: 0, duration: .1 }, .58)       /* 4. copy crossfades east */
+        .to(copyE, { autoAlpha: 1, duration: .12 }, .64)
+        .to(resolveLines, { yPercent: 0, duration: .18, stagger: .03, ease: 'power2.out' }, .74);
+
+      /* ————— footer disc ————— */
+      gsap.fromTo('#disc', { yPercent: 16, scale: .85 }, {
+        yPercent: 0, scale: 1.45, ease: 'none',
+        scrollTrigger: { trigger: '.footer', start: 'top 85%', end: 'bottom bottom', scrub: .4 }
+      });
+
+      /* ————— magnetic CTAs (pointer:fine) ————— */
+      if(c.fine){
+        document.querySelectorAll('.magnetic').forEach(function(el){
+          var qx = gsap.quickTo(el, 'x', { duration: .4, ease: 'power3.out' });
+          var qy = gsap.quickTo(el, 'y', { duration: .4, ease: 'power3.out' });
+          el.addEventListener('mousemove', function(e){
+            var r = el.getBoundingClientRect();
+            qx((e.clientX - r.left - r.width / 2) * .25);
+            qy((e.clientY - r.top - r.height / 2) * .3);
+          });
+          el.addEventListener('mouseleave', function(){ qx(0); qy(0); });
+        });
+      }
+
+      ScrollTrigger.refresh();
+    }
+
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(build); }
+    else { build(); }
+
+    /* ————— mobile overlay ————— */
+    var overlayOpen = false;
+    var overlay = document.getElementById('overlay');
+    var burger = document.getElementById('burger');
+    function closeOverlay(){
+      if(!overlayOpen) return;
+      overlayOpen = false;
+      overlay.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open menu');
+      if(lenis) lenis.start();
+    }
+    burger.addEventListener('click', function(){
+      overlayOpen = !overlayOpen;
+      overlay.classList.toggle('open', overlayOpen);
+      burger.setAttribute('aria-expanded', String(overlayOpen));
+      burger.setAttribute('aria-label', overlayOpen ? 'Close menu' : 'Open menu');
+      if(overlayOpen){
+        nav.classList.remove('hide');
+        if(lenis) lenis.stop();
+        gsap.fromTo(overlay.querySelectorAll('a'),
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: .6, stagger: .06, ease: 'power4.out', delay: .15 });
+      } else if(lenis){ lenis.start(); }
+    });
+
+    return function(){
+      if(raf){ gsap.ticker.remove(raf); }
+      if(lenis){ lenis.destroy(); }
+    };
+  });
+})();
+</script>
+<script src="pf-demo-watermark.js"
+        data-company="The Practice Factor"
+        data-tag="DEMO / CONCEPT"
+        data-phone="+16263863157"
+        data-phone-display="(626) 386-3157"></script>
+</body>
+</html>
